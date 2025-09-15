@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} - AI Website Generator{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-tag text-green-600 mr-3"></i>
+                Choose Your Plan
+            </h1>
+            <p class="text-xl text-gray-600">Start free, upgrade when you need more</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6 mb-12">
+            <!-- Free Plan -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-gray-200">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Free</h3>
+                    <div class="text-3xl font-bold text-gray-800">₹0</div>
+                    <p class="text-gray-600">per month</p>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>2 free websites</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>Basic AI generation</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>HTML/CSS/JS download</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>Email support</span>
+                    </li>
+                </ul>
+                <button class="w-full bg-gray-600 text-white py-3 rounded-lg font-medium">
+                    Current Plan
+                </button>
+            </div>
+
+            <!-- Basic Plan -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-blue-200">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Basic</h3>
+                    <div class="text-3xl font-bold text-blue-600">₹{{ plans.basic.price }}</div>
+                    <p class="text-gray-600">per month</p>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    {% for feature in plans.basic.features %}
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>{{ feature }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'generator:payment_page' 'basic' %}" 
+                   class="block w-full bg-blue-600 text-white py-3 rounded-lg font-medium text-center hover:bg-blue-700 transition-colors">
+                    Choose Basic
+                </a>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-purple-200 relative">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                    <span class="bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-medium">
+                        Most Popular
+                    </span>
+                </div>
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Premium</h3>
+                    <div class="text-3xl font-bold text-purple-600">₹{{ plans.premium.price }}</div>
+                    <p class="text-gray-600">per month</p>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    {% for feature in plans.premium.features %}
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>{{ feature }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'generator:payment_page' 'premium' %}" 
+                   class="block w-full bg-purple-600 text-white py-3 rounded-lg font-medium text-center hover:bg-purple-700 transition-colors">
+                    Choose Premium
+                </a>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-gold-200">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Enterprise</h3>
+                    <div class="text-3xl font-bold text-yellow-600">₹{{ plans.enterprise.price }}</div>
+                    <p class="text-gray-600">per month</p>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    {% for feature in plans.enterprise.features %}
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span>{{ feature }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'generator:payment_page' 'enterprise' %}" 
+                   class="block w-full bg-yellow-600 text-white py-3 rounded-lg font-medium text-center hover:bg-yellow-700 transition-colors">
+                    Choose Enterprise
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Comparison -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Feature Comparison</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b">
+                            <th class="text-left py-3 px-4">Feature</th>
+                            <th class="text-center py-3 px-4">Free</th>
+                            <th class="text-center py-3 px-4">Basic</th>
+                            <th class="text-center py-3 px-4">Premium</th>
+                            <th class="text-center py-3 px-4">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="py-3 px-4">Websites per month</td>
+                            <td class="text-center py-3 px-4">2</td>
+                            <td class="text-center py-3 px-4">10</td>
+                            <td class="text-center py-3 px-4">30</td>
+                            <td class="text-center py-3 px-4">Unlimited</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-3 px-4">AI Models</td>
+                            <td class="text-center py-3 px-4">Basic</td>
+                            <td class="text-center py-3 px-4">Advanced</td>
+                            <td class="text-center py-3 px-4">Premium</td>
+                            <td class="text-center py-3 px-4">All Models</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-3 px-4">Support</td>
+                            <td class="text-center py-3 px-4">Email</td>
+                            <td class="text-center py-3 px-4">Priority</td>
+                            <td class="text-center py-3 px-4">24/7</td>
+                            <td class="text-center py-3 px-4">Dedicated</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-3 px-4">API Access</td>
+                            <td class="text-center py-3 px-4">✗</td>
+                            <td class="text-center py-3 px-4">✗</td>
+                            <td class="text-center py-3 px-4">✓</td>
+                            <td class="text-center py-3 px-4">✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="text-center">
+            <p class="text-gray-600 mb-4">Have questions about our pricing?</p>
+            <a href="{% url 'generator:faq' %}" class="text-blue-600 hover:underline font-medium">
+                Check our FAQ →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
